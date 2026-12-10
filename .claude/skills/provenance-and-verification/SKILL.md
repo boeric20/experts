@@ -20,5 +20,6 @@ Never
 - Silently reconcile two figures (for example calculated vs legal acreage). Show both and the difference.
 - Use a source whose availability, licence, or terms you have not checked. Record the URL and the date you checked.
 - Copy data from employer systems or paid services without the Product Owner's approval.
+- Log in, pay, solve a CAPTCHA, or bypass any access control without the user's explicit authorization. Stop and say what is needed.
 
 When unsure, say "unverified" and what check would settle it.

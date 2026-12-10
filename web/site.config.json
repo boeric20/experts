@@ -1,8 +1,6 @@
 {
   "orchestrator": "orchestrator",
-  "exclude": [
-    "ruth"
-  ],
+  "exclude": [],
   "groupOrder": [
     "Coordination",
     "Land, title, and records",

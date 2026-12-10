@@ -11,7 +11,7 @@ The full roster with descriptions is in `docs/expert-roster.md`. Agent files are
 | Topic | First choice | Add when needed |
 | --- | --- | --- |
 | Scope, requirements, priorities | product-manager | landman-workflow-advisor |
-| Who owns land, chain of title, probate, heirship | texas-title-examiner | public-records-researcher |
+| Who owns land, chain of title, probate, heirship, ownership reports, fractional surface ownership | texas-title-examiner | public-records-researcher |
 | Appraisal parcel data, accounts, owner fields | appraisal-district-analyst | data-quality-analyst |
 | Legal descriptions, surveys, abstracts, metes and bounds | legal-description-specialist | geospatial-data-engineer |
 | Leases, options, easements, right-of-way | land-agreements-analyst | landman-workflow-advisor |

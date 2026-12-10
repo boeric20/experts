@@ -1,0 +1,4 @@
+node_modules/
+# Title research job folders hold personal data (owner names, addresses, instrument images).
+title-research/*
+!title-research/README.md

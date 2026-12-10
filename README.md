@@ -19,7 +19,9 @@ the browser.
 | `.claude/agent-memory/` | Lessons experts saved from earlier work |
 | `knowledge/<agent-name>/` | Each expert's knowledge folder (Markdown, text, CSV, JSON, or PDF) |
 | `docs/` | The team roster, models and personalities, how the team works, example prompts |
-| `sdk/`, `.claude/agents/ruth.md` | The separate script for asking Ruth from your computer (not used by the web app) |
+| `sdk/` | A script for running Ruth (`texas-title-examiner`) from your computer, where she can save research job folders (not used by the web app) |
+| `title-research/` | Ruth's research job folders (ledger, search log, instruments, report). Ignored by git: they hold personal data |
+| `docs/reference/` | Searchable text copy of Ruth's agent guide |
 
 The team was copied from `boeric20/Landman-Interface` on 2026-11-23. That repository is where the
 team is maintained; see "Updating the experts" below.
@@ -106,9 +108,7 @@ redeploys the site with it.
 - **Bring over changes from Landman Interface:** ask Claude Code to "sync the experts from
   Landman-Interface into the experts repo", which copies `.claude/agents`, `.claude/skills`,
   `.claude/agent-memory`, `knowledge`, and the team docs.
-- **Hide an agent from the app:** add its name to `exclude` in `web/site.config.json` (the
-  separate `ruth` agent used by `sdk/` is excluded this way; Ruth is in the app as
-  `texas-title-examiner`).
+- **Hide an agent from the app:** add its name to `exclude` in `web/site.config.json`.
 
 ## Developing locally
 

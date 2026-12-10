@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Ask Ruth, the Texas title research agent, a question and print her answer.
 //
-// Ruth is defined in ../.claude/agents/ruth.md. Her knowledge folder is
-// ../.claude/agents/ruth-knowledge/. The SDK loads the agent from the project's
-// .claude/agents/ directory (settingSources: ["project"]) and runs the main
-// conversation as Ruth (agent: "ruth"), so her system prompt, tool list, and
-// model apply directly and her own words are printed.
+// Ruth is the texas-title-examiner agent, defined in
+// ../.claude/agents/texas-title-examiner.md, with her skills in ../.claude/skills/ and her
+// knowledge folder in ../knowledge/texas-title-examiner/. The SDK loads the agent from the
+// project's .claude/ directory (settingSources: ["project"]) and runs the main conversation
+// as Ruth, so her system prompt, skills, tool list, and model apply directly and her own
+// words are printed. Research jobs are written to ../title-research/ (ignored by git).
 //
 // Usage:
 //   node ask-ruth.mjs "your question"
+//   node ask-ruth.mjs --max-turns 200 "your question"   # default 150
 //   node ask-ruth.mjs --check     # load Ruth and list agents; no API call
 
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -16,12 +18,28 @@ import { existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const AGENT_NAME = "ruth";
+const AGENT_NAME = "texas-title-examiner";
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const AGENT_FILE = join(PROJECT_ROOT, ".claude", "agents", `${AGENT_NAME}.md`);
-const KNOWLEDGE_DIR = join(PROJECT_ROOT, ".claude", "agents", "ruth-knowledge");
-// Tools Ruth may use without a permission prompt. Matches the `tools` line in ruth.md.
-const RUTH_TOOLS = ["Read", "Glob", "Grep", "WebSearch", "WebFetch"];
+const KNOWLEDGE_DIR = join(PROJECT_ROOT, "knowledge", AGENT_NAME);
+// Tools Ruth may use without a permission prompt. Anything not listed is refused, because this
+// script runs without anyone to approve a prompt. File edits are limited to her job folders and
+// her own memory; shell commands to making folders and downloading public instrument images.
+const RUTH_TOOLS = [
+  "Read",
+  "Glob",
+  "Grep",
+  "WebSearch",
+  "WebFetch",
+  "Skill",
+  "Edit(./title-research/**)",
+  "Write(./title-research/**)",
+  `Edit(./.claude/agent-memory/${AGENT_NAME}/**)`,
+  `Write(./.claude/agent-memory/${AGENT_NAME}/**)`,
+  "Bash(mkdir:*)",
+  "Bash(curl:*)",
+];
+const DEFAULT_MAX_TURNS = 150;
 
 function fail(message) {
   console.error(`Error: ${message}`);
@@ -39,7 +57,7 @@ const baseOptions = {
   settingSources: ["project"], // load .claude/agents/*.md from the project only
   agent: AGENT_NAME,           // run the main conversation as Ruth
   allowedTools: RUTH_TOOLS,
-  maxTurns: 40,
+  maxTurns: DEFAULT_MAX_TURNS,
 };
 
 // --check: start a session without sending a prompt, ask the SDK which agents it
@@ -70,14 +88,14 @@ async function check() {
   }
 }
 
-async function ask(question) {
+async function ask(question, maxTurns) {
   checkFiles();
   if (!process.env.ANTHROPIC_API_KEY) {
     fail("ANTHROPIC_API_KEY is not set. See sdk/README.md.");
   }
 
   let answer = null;
-  for await (const message of query({ prompt: question, options: baseOptions })) {
+  for await (const message of query({ prompt: question, options: { ...baseOptions, maxTurns } })) {
     if (message.type === "assistant") {
       // Show tool activity on stderr so stdout holds only the answer.
       for (const block of message.message.content ?? []) {
@@ -100,13 +118,22 @@ async function ask(question) {
 
 const args = process.argv.slice(2);
 if (args.length === 0 || args[0] === "-h" || args[0] === "--help") {
-  console.log('Usage: node ask-ruth.mjs "your question"\n       node ask-ruth.mjs --check');
+  console.log(
+    'Usage: node ask-ruth.mjs [--max-turns N] "your question"\n       node ask-ruth.mjs --check'
+  );
   process.exit(args.length === 0 ? 1 : 0);
+}
+
+let maxTurns = DEFAULT_MAX_TURNS;
+if (args[0] === "--max-turns") {
+  maxTurns = Number(args[1]);
+  if (!Number.isInteger(maxTurns) || maxTurns < 1) fail("--max-turns needs a whole number");
+  args.splice(0, 2);
 }
 
 try {
   if (args[0] === "--check") await check();
-  else await ask(args.join(" "));
+  else await ask(args.join(" "), maxTurns);
 } catch (err) {
   fail(err?.message ?? String(err));
 }

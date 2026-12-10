@@ -4,10 +4,11 @@ A small Node.js script that uses the [Claude Agent SDK](https://code.claude.com/
 
 ## How it works
 
-- Ruth is defined in `../.claude/agents/ruth.md`. Her knowledge folder is `../.claude/agents/ruth-knowledge/` (agent guide, research notes, and topic notes).
+- Ruth is the `texas-title-examiner` agent, defined in `../.claude/agents/texas-title-examiner.md`. The same agent answers in the web app. Her research skills are in `../.claude/skills/` (listed in the agent file), her knowledge folder is `../knowledge/texas-title-examiner/`, and her saved lessons are in `../.claude/agent-memory/texas-title-examiner/MEMORY.md`.
 - The script runs the SDK with `cwd` set to the repository root and `settingSources: ["project"]`, so the SDK loads agents from the project's `.claude/agents/` folder ([subagents docs](https://code.claude.com/docs/en/agent-sdk/subagents)).
-- It sets `agent: "ruth"`, so the main conversation runs as Ruth with her system prompt and tool list. Her answer is printed as she wrote it, not summarized by another agent.
-- Ruth may use `Read`, `Glob`, `Grep`, `WebSearch` and `WebFetch` without a prompt. She cannot edit files or run shell commands.
+- It sets `agent: "texas-title-examiner"`, so the main conversation runs as Ruth with her system prompt and tool list. Her answer is printed as she wrote it, not summarized by another agent.
+- Ruth may use `Read`, `Glob`, `Grep`, `WebSearch`, `WebFetch`, and `Skill` without a prompt. She may write files only in `../title-research/` (her job folders) and in her own memory folder, and may run only `mkdir` and `curl` (to download free public instrument images). Anything else is refused, because nobody is there to approve a prompt.
+- For a research job she creates `../title-research/<date>-<county>-<tract>/` with a task ledger, a search log, downloaded instruments, and `report.md`. That folder is ignored by git because it holds personal data.
 - The answer goes to stdout. Tool activity (`[ruth] WebSearch ...`) goes to stderr.
 
 ## Requirements
@@ -71,10 +72,11 @@ node ask-ruth.mjs "your question" > answer.md
 npm run check
 ```
 
-Expected output ends with `Ruth loaded: ...` and `OK`. The check starts an SDK session without sending a prompt, asks the SDK which agents it loaded, and confirms `ruth` is among them.
+Expected output ends with `Ruth loaded: ...` and `OK`. The check starts an SDK session without sending a prompt, asks the SDK which agents it loaded, and confirms `texas-title-examiner` is among them.
 
 ## Notes
 
-- A full title search can take many tool calls and several minutes, and it bills against your API key. The script stops after 40 turns (`maxTurns` in `ask-ruth.mjs`).
+- A full title search is recursive: every new owner, referenced deed, probate, or conflicting conveyance becomes another task, so a job can take hundreds of tool calls and a long time, and it bills against your API key. The script stops after 150 turns by default; change it with `--max-turns`, for example `node ask-ruth.mjs --max-turns 300 "..."`. If a run stops early, the ledger in the job folder shows what is still open.
+- Ruth does not log in, pay, or solve CAPTCHAs. Instruments behind TexasFile or other paid portals are listed in the report's next steps instead of downloaded.
 - Ruth's answers are research, not a title opinion or legal advice.
 - Reports can contain names of private individuals. Handle saved answers accordingly.

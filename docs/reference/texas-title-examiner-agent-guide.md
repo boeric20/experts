@@ -1,6 +1,6 @@
 # Texas Title Examiner Agent Guide v1.2 (text version)
 
-Plain-text extraction of `agent-guide.pdf` (same folder), for reading without a PDF tool. If anything here looks garbled, the PDF is authoritative. Tables are laid out with spaces.
+Plain-text extraction of the PDF original at `knowledge/texas-title-examiner/texas-title-examiner-agent-guide.pdf`, for searching. If anything here looks garbled, the PDF is authoritative. Tables are laid out with spaces.
 
 ```text
 Texas Title Examiner Agent: Online Title Research Guide

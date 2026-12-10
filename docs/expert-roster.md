@@ -21,7 +21,7 @@ The Landman Command AI team: every agent, what it covers, and the skills it uses
 
 | Agent | Covers | Kind | Skills |
 | --- | --- | --- | --- |
-| `texas-title-examiner` | Texas surface title research expert: chain of title, deeds, probate and heirship, curative issues, and how ownership research should work in Landman Command. Use for questions about who owns land and how to prove it from records. | advises | `expert-consultation`, `texas-land-title-basics`, `texas-legal-descriptions`, `provenance-and-verification` |
+| `texas-title-examiner` | Ruth, Texas surface title researcher. Runs recursive ownership research from appraisal district and county clerk records: subject tract, vesting instrument, deed and probate examination, chain of title, grantor/grantee runs, encumbrances, fractional surface ownership, and a sourced ownership report. Also advises on how title research should work in Landman Command. Research only, not legal advice. | researches and advises | `expert-consultation`, `texas-land-title-basics`, `texas-legal-descriptions`, `provenance-and-verification`, `parcel-research`, `recorded-instrument-research`, `deed-examination`, `probate-examination`, `chain-of-title`, `ownership-calculation`, `title-quality-control`, `ownership-report` |
 | `appraisal-district-analyst` | Expert in Texas county appraisal district (CAD) parcel data and the TxGIO StratMap parcel layer: accounts, owners, stacked records, legal descriptions, field meanings, and data quirks. Use for questions about what parcel data means or why it looks wrong. | advises | `expert-consultation`, `texas-appraisal-data`, `provenance-and-verification` |
 | `legal-description-specialist` | Expert in Texas legal descriptions: original surveys and abstracts, railroad section-block surveys, metes and bounds, varas, calls, and how descriptions relate to mapped parcels. Use when parsing, comparing, or mapping legal descriptions. | advises | `expert-consultation`, `texas-legal-descriptions`, `spatial-sql-patterns` |
 | `land-agreements-analyst` | Expert in surface leases, solar, wind, and data-center ground leases, options, easements, and right-of-way agreements, and in how to track them in Landman Command. Use for lease or agreement data models, terms, and deadlines. | advises | `expert-consultation`, `land-agreements-basics`, `landowner-data-privacy` |
@@ -88,7 +88,9 @@ The Landman Command AI team: every agent, what it covers, and the skills it uses
 | `api-conventions` | Backend conventions for Landman Command | `backend-platform-engineer`, `ai-automation-engineer` |
 | `ask-team` (command) | Ask the Landman Command expert team a question | you, as `/ask-team` |
 | `browser-check` | Exercise a Landman Command feature in a real browser with Playwright at desktop and phone sizes, check for page errors, and look at screenshots | `gis-engineer`, `frontend-ux-engineer`, `qa-security-engineer` |
+| `chain-of-title` | Building a Texas chain of title backward to a research starting point and forward to the examination date, with encumbrances | `texas-title-examiner` |
 | `cloud-dev-environment` | Start Landman Command in a Claude Code cloud session (or any Linux container) | `frontend-ux-engineer`, `backend-platform-engineer`, `devops-release-engineer`, `performance-engineer`, `qa-security-engineer` |
+| `deed-examination` | Reading and abstracting a recorded Texas instrument and the research tasks it creates | `texas-title-examiner` |
 | `delivery-report` | Template for reporting finished work to the Landman Command Product Owner | `technical-writer` |
 | `dependency-audit` | Check Landman Command's npm and Python dependencies for security advisories, outdated versions, and licences, using current web sources | `devops-release-engineer`, `security-architect` |
 | `energy-infrastructure-sources` | Landscape of public data for Texas energy infrastructure in Landman Command | `transmission-infrastructure-analyst`, `ercot-interconnection-analyst`, `pipeline-rrc-analyst`, `site-constraints-analyst` |
@@ -102,9 +104,14 @@ The Landman Command AI team: every agent, what it covers, and the skills it uses
 | `landowner-data-privacy` | How Landman Command handles personal and confidential data | `land-agreements-analyst`, `landman-workflow-advisor`, `ai-automation-engineer`, `security-architect`, `licensing-compliance-analyst` |
 | `mac-owner-instructions` | How to write instructions the Landman Command owner follows on their Mac | `devops-release-engineer`, `technical-writer` |
 | `maplibre-conventions` | How the Landman Command map is built with MapLibre GL JS | `gis-engineer`, `gps-field-systems-engineer`, `performance-engineer` |
+| `ownership-calculation` | Calculating fractional surface ownership supported by recorded instruments | `texas-title-examiner` |
+| `ownership-report` | Template for Ruth's Texas ownership report | `texas-title-examiner` |
+| `parcel-research` | Retrieving appraisal district records and establishing the subject tract | `texas-title-examiner` |
+| `probate-examination` | Investigating deceased owners, probate, wills, and heirship records | `texas-title-examiner` |
 | `proposal-format` | Template for a Landman Command development proposal that the Product Owner approves before work starts | `product-manager`, `ux-designer`, `orchestrator` |
 | `provenance-and-verification` | Landman Command's rules for where data comes from and how sure we are | `texas-title-examiner`, `appraisal-district-analyst`, `public-records-researcher`, `transmission-infrastructure-analyst`, `ercot-interconnection-analyst`, `pipeline-rrc-analyst`, `exhibit-cartographer`, `land-records-engineer`, `data-quality-analyst`, `ai-automation-engineer`, `orchestrator` |
 | `public-record-source-vetting` | Checklist for vetting any data source or website before Landman Command uses it | `public-records-researcher`, `transmission-infrastructure-analyst`, `ercot-interconnection-analyst`, `pipeline-rrc-analyst`, `site-constraints-analyst`, `licensing-compliance-analyst` |
+| `recorded-instrument-research` | Searching county clerk records and locating the most recent vesting instrument | `texas-title-examiner` |
 | `release-handover` | Hand a finished Landman Command version to the owner | `devops-release-engineer` |
 | `run-backend-tests` | Run the Landman Command backend test suite (pytest) against a throwaway PostGIS database and report real results | `geospatial-data-engineer`, `land-records-engineer`, `database-engineer`, `backend-platform-engineer`, `qa-security-engineer` |
 | `run-frontend-checks` | Run the Landman Command frontend checks | `gis-engineer`, `gps-field-systems-engineer`, `frontend-ux-engineer`, `qa-security-engineer` |
@@ -113,6 +120,7 @@ The Landman Command AI team: every agent, what it covers, and the skills it uses
 | `texas-appraisal-data` | Texas county appraisal district (CAD) parcel data as used in Landman Command | `appraisal-district-analyst`, `landman-workflow-advisor`, `land-records-engineer`, `data-quality-analyst` |
 | `texas-land-title-basics` | Background on Texas surface title research for Landman Command | `texas-title-examiner`, `public-records-researcher` |
 | `texas-legal-descriptions` | Reading Texas legal descriptions for Landman Command | `texas-title-examiner`, `legal-description-specialist` |
+| `title-quality-control` | Checks before an ownership report goes out, including acreage and legal description reconciliation | `texas-title-examiner` |
 | `ui-conventions` | Interface conventions for Landman Command | `gis-engineer`, `frontend-ux-engineer`, `ux-designer`, `field-ux-specialist` |
 | `write-migration` | Add a database migration to Landman Command safely | `land-records-engineer`, `database-engineer`, `backend-platform-engineer` |
 

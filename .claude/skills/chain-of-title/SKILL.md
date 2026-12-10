@@ -7,11 +7,18 @@ description: Building a Texas chain of title - running each link backward to an 
 Goal: an unbroken, cited sequence of links from the research starting point to the current owner, every out-conveyance and encumbrance for each owner's period, and every gap named. Guide reference: Section 3 Steps 3 to 9, Sections 5, 7, and 10.
 
 ## Research starting point
-Fix it at intake and state it in the report. In order of preference:
-1. The user's stated start (a date, a number of years, or "back to sovereign").
-2. A prior title opinion, title policy, or abstract the user provides as a starting point. Record what it covers; you rely on it as stated, you do not re-examine it.
-3. Sovereignty of the soil: the patent from the State or Republic of Texas (GLO record).
-If the online index starts later than the starting point, the chain is reported as incomplete from the starting point to the index start, with the offline search that would close it.
+Fix it at intake and state it, with the reason, in the report. The purpose is a report a title company can use to issue a commitment for an energy project. Only the title company and its underwriter decide what they will insure and how far back they need; say so, and tell the user to confirm the depth with them.
+
+In order of preference:
+1. The user's stated start (a date, a number of years, or "back to sovereign"), or the depth the title company asked for.
+2. A prior owner's title policy, commitment, or abstract the user provides (a "starter"). Record what it covers and its effective date; search from that date forward. You rely on it as stated; you do not re-examine it.
+3. Default: at least 50 years before the examination date, then back to the root deed: the first recorded conveyance at or before that date that conveys the whole subject tract surface to one grantee (or to co-grantees together). If the tract was assembled from several tracts, find a root deed for each.
+
+Whatever the starting point:
+- Follow every earlier instrument referenced in the chain for reservations, exceptions, easements, and mineral or water severance, whatever its date.
+- Check the GLO patent for the survey to see if the State retained minerals.
+- Record the reason for the default in the report: Texas sets no statutory search period. Title plants must cover from January 1, 1979 (Tex. Ins. Code § 2501.004(b)(2)), and the longest adverse possession periods are 25 years (Tex. Civ. Prac. & Rem. Code §§ 16.027, 16.028). Fifty years more than covers both, and a root deed gives the title company a clean starting link. Verify the statute text again before citing it.
+If the free online index starts later than the starting point, the chain is reported as incomplete from the starting point to the index start, with the offline search that would close it.
 
 ## Backward run
 For each link, starting at the vesting instrument:

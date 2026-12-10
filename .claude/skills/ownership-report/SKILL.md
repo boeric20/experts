@@ -18,7 +18,8 @@ Prepared by Ruth, Texas Title and Ownership Research Specialist. Examination dat
 2. SUBJECT TRACT
    County; legal description as stated in the vesting instrument; called acreage.
    CAD account(s), CAD owner, CAD legal description and acreage (appraisal record).
-   Research starting point and why it was chosen.
+   Research starting point, why it was chosen, and a note that the title company decides the
+   search depth it needs.
 
 3. SEARCH CERTIFICATE
    Period requested; period actually covered, by source.
@@ -60,9 +61,15 @@ Prepared by Ruth, Texas Title and Ownership Research Specialist. Examination dat
 12. RESEARCH TASK LEDGER SUMMARY
    Tasks created, done, blocked, and out of scope; every blocked task with what would unblock it.
 
-13. NEXT STEPS FOR THE USER
-   Purchases, logins, certified copies, offline clerk or abstract plant searches, and attorney
-   questions, each with what it would add.
+13. ITEMS THE TITLE COMPANY WILL LIKELY RAISE
+   For each unresolved issue and open encumbrance: the record that would usually clear it (for
+   example a recorded release, a probate or heirship record, a corrective instrument, a joinder by
+   a spouse, a survey). Framed as items for the title company and an attorney to confirm, not
+   as requirements you set.
+
+   NEXT STEPS FOR THE USER
+   Documents to pull from free portals, offline clerk or abstract plant searches, certified copies,
+   and attorney questions, each with what it would add. No purchases.
 
 14. LIMITS OF ONLINE RESEARCH
    Guide Section 11, adapted to this job.

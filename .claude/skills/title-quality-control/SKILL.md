@@ -16,7 +16,7 @@ Rows: the vesting instrument, each prior instrument in the chain, the patent or 
 - Flag: descriptions that do not close, called acreage that changes without an out-conveyance, out-conveyances not reflected in later descriptions, overlaps with neighbouring instruments, and tracts described only by reference to an unrecorded survey.
 
 ## Record checks
-1. Every task in the ledger is done, blocked with a reason, or out of scope with a reason.
+1. Every task in the ledger is done, blocked with the offline search that would close it, or out of scope with a reason. Any task open or waiting on user makes the job interim: run the checks that apply and write the interim report.
 2. Every factual statement has a citation in guide Section 8 format with retrieval date and copy status. Remove or mark "unverified" any statement without one.
 3. Every instrument was read from its image, or is marked "image not retrieved".
 4. Every grantor is the grantee of the previous link, or the variance or gap is flagged.

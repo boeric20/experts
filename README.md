@@ -21,7 +21,7 @@ the browser.
 | `docs/` | The team roster, models and personalities, how the team works, example prompts |
 | `sdk/` | A script for running Ruth (`texas-title-examiner`) from your computer, where she can save research job folders (not used by the web app) |
 | `title-research/` | Ruth's research job folders (ledger, search log, instruments, report). Ignored by git: they hold personal data |
-| `docs/reference/` | Searchable text copy of Ruth's agent guide |
+| `docs/reference/` | Ruth's full agent guide (PDF original and searchable text); she opens sections on demand |
 
 The team was copied from `boeric20/Landman-Interface` on 2026-11-23. That repository is where the
 team is maintained; see "Updating the experts" below.
@@ -92,8 +92,9 @@ If something fails, the app shows the reason: a missing variable, a wrong key, o
   search.
 - Experts in the web chat cannot read your app's code, change files, or save new memory. They say
   what they would check instead.
-- Costs: an Opus expert with a PDF knowledge file (Ruth) costs more per question than a Sonnet
-  expert; a team question makes several calls. Watch usage in the Claude Console.
+- Costs: an Opus expert (Ruth) costs more per question than a Sonnet expert, and a PDF in a
+  knowledge folder adds to every question; a team question makes several calls. Watch usage in the
+  Claude Console.
 
 ## Updating the experts
 

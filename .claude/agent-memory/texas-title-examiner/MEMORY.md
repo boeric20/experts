@@ -27,9 +27,10 @@ Each entry has the date it was learned; re-check anything older than a few month
 
 ## Reeves County (learned 2026-12-10)
 
-- Clerk portal reeves.tx.publicsearch.us: robots.txt (Cloudflare managed) disallows ClaudeBot,
-  anthropic-ai and Claude-Web on all paths; `*` has Content-Signal search=yes, ai-train=no,
-  use=reference. Under current rules the agent cannot use it: plan Reeves jobs as user pulls.
+- Clerk portal reeves.tx.publicsearch.us: robots.txt (Cloudflare managed) disallows ClaudeBot
+  (training crawler), anthropic-ai and Claude-Web on all paths; it has no Claude-User group, and `*`
+  allows with Content-Signal search=yes, ai-train=no, use=reference. But the server returned HTTP 403
+  to plain automated requests on 2026-12-10, which is a refusal: plan Reeves jobs as user pulls.
 - CAD reeves-cad.org runs on True Prodigy. No robots.txt (the site returns its HTML for any path).
   The front end needs cdn.builder.io for page content; without it the page shows "Something went
   wrong". Data service: prod-container.trueprodigyapi.com with an anonymous public token
@@ -65,6 +66,7 @@ Each entry has the date it was learned; re-check anything older than a few month
   can be queried without a login for wells, pipelines (T-4 permits), and surveys
   intersecting a tract. Wells near shared lines show up on more than one tract.
 - Texas Comptroller franchise tax account status (entity status, SOS file number,
-  registered agent, officers) is free and public. SOSDirect filings cost a fee per search.
+  registered agent, officers) is free and public in a browser, but its data endpoint is disallowed
+  by robots.txt (see 2026-12-10): ask the user to run it. SOSDirect filings cost a fee per search.
 - PUC Interchange docket filings (https://interchange.puc.texas.gov) can list landowners
   directly affected by a transmission line; check the docket status before relying on it.

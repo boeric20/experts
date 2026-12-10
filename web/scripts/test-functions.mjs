@@ -139,7 +139,7 @@ await check("chat with a Sonnet expert streams text, uses the agent's model, cac
   assert.ok(h["x-api-key"] === "test-key" || h.authorization === "Bearer test-key", "API key sent from ANTHROPIC_API_KEY");
 });
 
-await check("chat with Ruth (Opus) attaches her PDF guide to the first message, cached", async () => {
+await check("chat with Ruth (Opus) has her knowledge text in the prompt and no PDF attachment", async () => {
   const res = await call("chat", {
     mode: "chat",
     agent: "texas-title-examiner",
@@ -152,12 +152,8 @@ await check("chat with Ruth (Opus) attaches her PDF guide to the first message, 
   await events(res);
   const r = requests.at(-1).body;
   assert.equal(r.model, "claude-opus-5-5");
-  const first = r.messages[0].content;
-  assert.equal(first[0].type, "document");
-  assert.equal(first[0].source.media_type, "application/pdf");
-  assert.match(first[0].title, /texas-title-examiner-agent-guide\.pdf/);
-  assert.deepEqual(first[0].cache_control, { type: "ephemeral" });
-  assert.equal(first.at(-1).text, "What do you need first?");
+  assert.equal(r.messages[0].content, "What do you need first?");
+  assert.match(r.system[1].text, /Knowledge file: knowledge\/texas-title-examiner\/county-sources-and-citations\.md/);
   assert.equal(r.messages[2].content, "Pecos.");
   assert.equal(r.tools, undefined);
   assert.match(r.system[1].text, /Your agent memory/);

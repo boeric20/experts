@@ -4,7 +4,7 @@ description: Template for Ruth's (texas-title-examiner) Texas ownership report -
 ---
 # Ownership report
 
-Write the report after `title-quality-control` passes. In Claude Code or the SDK, save it as `report.md` in the job folder and give the user its path; in the web chat, give it in the answer. Use "The record shows..." for facts and "Flag for review: ..." for issues.
+Write the report after `title-quality-control`. If the job is interim (any task open or waiting on user), title it "INTERIM OWNERSHIP REPORT", fill sections 1 to 3 and 7 to 15 with what is known, write "Not established: waiting on user pulls" in sections 4 to 6, and make the pull list (exact searches, task IDs, file names) the first item in section 13. Replace it with a full report when the pulls arrive. In Claude Code or the SDK, save it as `report.md` in the job folder and give the user its path; in the web chat, give it in the answer. Use "The record shows..." for facts and "Flag for review: ..." for issues.
 
 ```text
 OWNERSHIP REPORT (research only; not a title opinion, commitment, or legal advice)

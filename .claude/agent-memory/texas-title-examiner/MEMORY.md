@@ -25,6 +25,40 @@ Each entry has the date it was learned; re-check anything older than a few month
   Comptroller's consolidated list shows Iraan General HD. Confirm who collects for each
   unit before reporting taxes.
 
+## Reeves County (learned 2026-12-10)
+
+- Clerk portal reeves.tx.publicsearch.us: robots.txt (Cloudflare managed) disallows ClaudeBot,
+  anthropic-ai and Claude-Web on all paths; `*` has Content-Signal search=yes, ai-train=no,
+  use=reference. Under current rules the agent cannot use it: plan Reeves jobs as user pulls.
+- CAD reeves-cad.org runs on True Prodigy. No robots.txt (the site returns its HTML for any path).
+  The front end needs cdn.builder.io for page content; without it the page shows "Something went
+  wrong". Data service: prod-container.trueprodigyapi.com with an anonymous public token
+  (POST /trueprodigy/cadpublic/auth/token, body {"office":"Reeves"}, header Authorization: <token>).
+- Working CAD endpoints: POST /public/property/search (pid "=" returns one row per roll year, 2017
+  to 2027, with owner, legal, acreage, deedDt); GET /public/property/<pid>/deeds; POST
+  /gama/parcelshapes {"pIDList":["<pid>"]}. Name search uses operator "begins".
+- Failing CAD endpoints: /public/propertyaccount/<accountId>/general, land, value, taxable returned
+  HTTP 403, also from the CAD's own page. Exemptions, ag valuation and taxing units per account were
+  not available. Legal-description search times out; block and section fields need 3+ characters.
+- Reeves CAD carries mineral accounts itself (property type MN), unlike Pecos.
+- CAD deed history rows are "Legacy Deed" with blank grantor and grantee, and can include
+  placeholder rows with no reference. Instrument numbers appear as YY-NNNNN (2012, 2013) and
+  YYYYNNNNNN (2023).
+- Comptroller directory (updated 05/07/2026): 9 active taxing units; the county collects for
+  Reeves County only.
+
+## Statewide tools (learned 2026-12-10)
+
+- Comptroller franchise tax search calls comptroller.texas.gov/data-search/franchise-tax, which
+  robots.txt disallows (`Disallow: /*/`, and /data-search/ is not on the allow list). Do not call it
+  automatically; ask the user to run it in a browser.
+- statutes.capitol.texas.gov is a JavaScript app; render /Docs/<CODE>/htm/<CODE>.<chapter>.htm in a
+  headless browser. On 2026-12-10 it showed "current through the 89th 2nd Called Legislative
+  Session, 2025".
+- glo.texas.gov redirects to www.glo.texas.gov. Allow-list both hosts in restricted environments.
+- RRC survey layer: a point query can return a neighbouring survey (search tolerance). Measure how
+  much of the CAD shape falls in each survey polygon before naming the survey.
+
 ## Statewide tools (learned 2026-11-22)
 
 - Railroad Commission public map service `gis.rrc.texas.gov` rrc_public/RRC_Public_Viewer_Srvs
